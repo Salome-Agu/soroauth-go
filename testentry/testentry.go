@@ -50,6 +50,7 @@ func Key(label string) (*keypair.Full, error) {
 func MustKey(label string) *keypair.Full {
 	kp, err := Key(label)
 	if err != nil {
+		// invariant-allow: no-panic test-fixture Must helper; Key returns the error for every other caller
 		panic(fmt.Sprintf("testentry.MustKey(%q): %v", label, err))
 	}
 	return kp
@@ -66,6 +67,7 @@ func ContractAddress(label string) (string, error) {
 func MustContractAddress(label string) string {
 	addr, err := ContractAddress(label)
 	if err != nil {
+		// invariant-allow: no-panic test-fixture Must helper; ContractAddress returns the error for every other caller
 		panic(fmt.Sprintf("testentry.MustContractAddress(%q): %v", label, err))
 	}
 	return addr
