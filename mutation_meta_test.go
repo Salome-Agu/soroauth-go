@@ -116,6 +116,9 @@ func TestEveryExportedEntryFunctionPreservesInput(t *testing.T) {
 		"EstimateEntrySignatureDelta": func(entry xdr.SorobanAuthorizationEntry) {
 			_, _ = EstimateEntrySignatureDelta(entry, xdr.ScVal{Type: xdr.ScValTypeScvVoid})
 		},
+		"CheckProtocolCompatibility": func(entry xdr.SorobanAuthorizationEntry) {
+			_, _ = CheckProtocolCompatibility(entry, 23)
+		},
 		"IsFullySigned": func(entry xdr.SorobanAuthorizationEntry) {
 			_, _ = IsFullySigned(entry)
 		},

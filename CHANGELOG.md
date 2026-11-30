@@ -32,6 +32,14 @@ this project adheres to
 - Add `EstimateEntrySignatureDelta`, which reports a `SignatureSizeEstimate` for
   how much a signature adds to an entry, so the resource-fee impact of signing
   can be accounted for before a transaction is assembled. (#306)
+- `CheckEnvelopeCorrespondence` verifies that each authorization entry's root
+  invocation matches the `InvokeHostFunction` operation it accompanies field by
+  field, reporting mismatches with field paths as well as unmatched operations
+  or entries. (#619)
+- `CheckProtocolCompatibility` checks whether an authorization entry (including
+  nested delegates) is accepted, rejected, or accepted with different semantics
+  on a target Stellar protocol version, citing CAP-46-11, CAP-71-01, and
+  CAP-71-02. (#618)
 - Add `EntryInfo.SigningStatus`, which reports from `Inspect`'s report whether
   every credential node of an entry, at every delegate depth, is signed
   (`SigningComplete`), some node is not (`SigningIncomplete`), or the entry is a
